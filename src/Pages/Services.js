@@ -1,51 +1,81 @@
+import { Link } from 'react-router-dom';
+import { HugeiconsIcon } from '@hugeicons/react';
+import {
+  SourceCodeIcon,
+  GlobeIcon,
+  SmartPhone01Icon,
+  Wifi01Icon,
+  Wrench01Icon,
+  CctvIcon,
+  Satellite02Icon,
+  Home01Icon,
+  EnergyIcon,
+  ArrowRight01Icon,
+} from '@hugeicons/core-free-icons';
+import Reveal from '../components/Reveal';
+
 const services = [
-  { icon: '💻', title: 'Software Development', desc: 'Custom software solutions built for your business needs — desktop, web, and enterprise systems.' },
-  { icon: '🌐', title: 'Web Development', desc: 'Modern, fast, and responsive websites and web apps tailored to your brand and goals.' },
-  { icon: '📱', title: 'App Development', desc: 'iOS and Android mobile apps designed for performance, usability, and scale.' },
-  { icon: '🔌', title: 'Network Setup & Installation', desc: 'Professional LAN/WAN setup, Wi-Fi configuration, and structured cabling for homes and offices.' },
-  { icon: '🛠️', title: 'Maintenance & Support', desc: 'Ongoing technical support, system updates, and troubleshooting to keep everything running smoothly.' },
-  { icon: '📷', title: 'CCTV Installation', desc: 'HD surveillance camera systems for homes, offices, and commercial properties — monitored remotely.' },
-  { icon: '🛰️', title: 'Starlink Installation', desc: 'Official Starlink satellite internet setup and configuration for fast connectivity anywhere.' },
-  { icon: '🏠', title: 'Smart Home Automation', desc: 'Lighting, climate, security, and entertainment — all controlled from your phone or voice.' },
-  { icon: '⚡', title: 'Energy Management', desc: 'Smart meters, solar integration, and power automation to cut costs and go green.' },
+  { icon: SourceCodeIcon, title: 'Software Development', desc: 'Custom software solutions built for your business needs — desktop, web, and enterprise systems.' },
+  { icon: GlobeIcon, title: 'Web Development', desc: 'Modern, fast, and responsive websites and web apps tailored to your brand and goals.' },
+  { icon: SmartPhone01Icon, title: 'App Development', desc: 'iOS and Android mobile apps designed for performance, usability, and scale.' },
+  { icon: Wifi01Icon, title: 'Network Setup & Installation', desc: 'Professional LAN/WAN setup, Wi-Fi configuration, and structured cabling for homes and offices.' },
+  { icon: Wrench01Icon, title: 'Maintenance & Support', desc: 'Ongoing technical support, system updates, and troubleshooting to keep everything running smoothly.' },
+  { icon: CctvIcon, title: 'CCTV Installation', desc: 'HD surveillance camera systems for homes, offices, and commercial properties — monitored remotely.' },
+  { icon: Satellite02Icon, title: 'Starlink Installation', desc: 'Official Starlink satellite internet setup and configuration for fast connectivity anywhere.' },
+  { icon: Home01Icon, title: 'Smart Home Automation', desc: 'Lighting, climate, security, and entertainment — all controlled from your phone or voice.' },
+  { icon: EnergyIcon, title: 'Energy Management', desc: 'Smart meters, solar integration, and power automation to cut costs and go green.' },
 ];
 
 function Services() {
   return (
-    <div style={{ fontFamily: 'Arial, sans-serif', background: '#0a0b0f', minHeight: '100vh' }}>
-
-      {/* Content */}
-      <div className="page-section" style={{ background: '#0a0b0f', padding: '7rem 5% 3.5rem' }}>
-        <p style={{ color: '#00d4ff', fontSize: '0.75rem', fontWeight: 600, letterSpacing: '0.15em', textTransform: 'uppercase', marginBottom: '0.75rem' }}>Our services</p>
-        <h1 style={{ color: '#fff', fontSize: 'clamp(2rem, 4vw, 3rem)', fontWeight: 900, letterSpacing: '-1px', marginBottom: '0.75rem' }}>Everything tech, under one roof</h1>
-        <p style={{ color: '#8892a4', maxWidth: '620px', lineHeight: 1.75, marginTop: 0, marginBottom: '2.5rem' }}>
-          From software and web development to smart home automation, CCTV, Starlink, and network setup, Hometec Technologies handles your complete technology needs.
-        </p>
-
-        <div className="services-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(270px, 1fr))', gap: '1.25rem' }}>
-          {services.map((s) => (
-            <div
-              className="service-card"
-              key={s.title}
-              style={{
-                background: '#13151c',
-                borderRadius: '14px',
-                padding: '1.75rem',
-                border: '1px solid rgba(255,255,255,0.07)',
-                transition: 'border-color 0.2s, transform 0.2s',
-                cursor: 'default',
-              }}
-              onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'rgba(0,212,255,0.3)'; e.currentTarget.style.transform = 'translateY(-3px)'; }}
-              onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.07)'; e.currentTarget.style.transform = 'translateY(0)'; }}
-            >
-              <div style={{ fontSize: '2rem', marginBottom: '1rem' }}>{s.icon}</div>
-              <h3 style={{ color: '#fff', fontSize: '1rem', fontWeight: 700, margin: '0 0 0.5rem' }}>{s.title}</h3>
-              <p style={{ color: '#8892a4', fontSize: '0.875rem', lineHeight: '1.7' }}>{s.desc}</p>
-            </div>
-          ))}
+    <div>
+      <header className="page-head">
+        <div className="grid-bg" />
+        <div className="container">
+          <Reveal className="section-head">
+            <span className="eyebrow">Our services</span>
+            <h1 className="h1">Everything tech, under one roof</h1>
+            <p className="lead">
+              From software and web development to smart home automation, CCTV, Starlink,
+              and network setup — Hometec Technologies handles your complete technology needs.
+            </p>
+          </Reveal>
         </div>
-      </div>
+      </header>
 
+      <section className="section" style={{ paddingTop: '3.5rem' }}>
+        <div className="container">
+          <div className="grid grid-3">
+            {services.map((s, i) => (
+              <Reveal key={s.title} delay={(i % 3) * 0.07}>
+                <div className="card card-pad card-hover feature-card" style={{ height: '100%' }}>
+                  <span className="icon-chip">
+                    <HugeiconsIcon icon={s.icon} size={26} strokeWidth={1.8} />
+                  </span>
+                  <h3 className="h3">{s.title}</h3>
+                  <p>{s.desc}</p>
+                  <Link to="/contact" className="arrow" style={{ textDecoration: 'none' }}>
+                    Request this service
+                    <HugeiconsIcon icon={ArrowRight01Icon} size={15} strokeWidth={2} />
+                  </Link>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+
+          <Reveal delay={0.1}>
+            <div className="cta" style={{ marginTop: '3.5rem' }}>
+              <div className="glow" style={{ top: -120, right: -80 }} />
+              <h2 className="h2">Not sure what you need?</h2>
+              <p>Tell us about your project and we&rsquo;ll recommend the right solution — free of charge.</p>
+              <Link to="/contact" className="btn btn-lg" style={{ background: '#fff', color: 'var(--blue-primary)' }}>
+                Talk to an expert
+                <HugeiconsIcon icon={ArrowRight01Icon} size={19} strokeWidth={2} />
+              </Link>
+            </div>
+          </Reveal>
+        </div>
+      </section>
     </div>
   );
 }
