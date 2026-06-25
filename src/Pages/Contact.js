@@ -13,7 +13,7 @@ import Reveal from '../components/Reveal';
 
 const info = [
   { icon: Call02Icon, label: 'Phone', value: '+250 785 201 554', href: 'tel:+250785201554' },
-  { icon: Mail01Icon, label: 'Email', value: 'hello@hometec.rw', href: 'mailto:hello@hometec.rw' },
+  { icon: Mail01Icon, label: 'Email', value: 'uwayezu.bienvenu@gmail.com', href: 'mailto:uwayezu.bienvenu@gmail.com' },
   { icon: Location01Icon, label: 'Location', value: 'Kigali, Rwanda', href: null },
   { icon: Clock01Icon, label: 'Response time', value: 'Within 24 hours', href: null },
 ];
@@ -112,16 +112,16 @@ function Contact() {
                 <form onSubmit={submit} className="form-card">
                   <div className="field">
                     <label htmlFor="name">Full Name</label>
-                    <input id="name" name="name" className="input" placeholder="John Doe" value={form.name} onChange={handle} required />
+                    <input id="name" name="name" className="input" placeholder="uwayezu bienvenu" value={form.name} onChange={handle} required />
                   </div>
                   <div className="grid grid-2" style={{ gap: '1.2rem' }}>
                     <div className="field">
                       <label htmlFor="email">Email</label>
-                      <input id="email" name="email" type="email" className="input" placeholder="john@example.com" value={form.email} onChange={handle} required />
+                      <input id="email" name="email" type="email" className="input" placeholder="uwayezu.bienvenu@gmail.com" value={form.email} onChange={handle} required />
                     </div>
                     <div className="field">
                       <label htmlFor="phone">Phone Number</label>
-                      <input id="phone" name="phone" className="input" placeholder="+250 7XX XXX XXX" value={form.phone} onChange={handle} />
+                      <input id="phone" name="phone" className="input" placeholder="+250 785 201 554" value={form.phone} onChange={handle} />
                     </div>
                   </div>
                   <div className="field">

@@ -88,7 +88,7 @@ function Footer() {
             <h4>Contact</h4>
             <a href="mailto:hello@hometec.rw">
               <HugeiconsIcon icon={Mail01Icon} size={16} style={{ display: 'inline', verticalAlign: '-3px', marginRight: 8 }} />
-              hello@hometec.rw
+              uwayezu.bienvenu@gmail.com
             </a>
             <a href="tel:+250785201554">
               <HugeiconsIcon icon={Call02Icon} size={16} style={{ display: 'inline', verticalAlign: '-3px', marginRight: 8 }} />
